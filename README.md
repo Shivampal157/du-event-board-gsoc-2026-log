@@ -1,48 +1,50 @@
-# Data Umbrella Event Board — contribution log (after 31 March 2026)
+# Data Umbrella Event Board — GSoC 2026 log (after 31 March)
 
-Public log of upstream work on **`data-umbrella/du-event-board`** between **proposal submission (~31 Mar 2026)** and **Community Bonding / coding period**, so mentors can skim what shipped without digging through every thread.
+Mentor-friendly index of my **upstream** work on [`data-umbrella/du-event-board`](https://github.com/data-umbrella/du-event-board) **after the proposal deadline** (ongoing updates through bonding / coding period).
 
-**Upstream repo:** [data-umbrella/du-event-board](https://github.com/data-umbrella/du-event-board)  
 **Author:** [Shivampal157](https://github.com/Shivampal157)
 
 ---
 
-## Why this exists
+## Why this repo exists
 
-The GSoC PDF is frozen at submit time, but work on GitHub continues. This file is a **single place** listing issues/PRs and one-line context—updated as new work lands.
+The proposal PDF is fixed at submit time, but GitHub keeps moving. This README is **one place** to see issues/PRs and short context—without opening every thread.
 
 ---
 
-## 1. Schema & generator hardening (YAML → JSON)
+## 1. Schema & generator (YAML → JSON)
 
 | Item | Link | Notes |
 |------|------|--------|
-| PR (validation + docs) | *Open PR from branch `prototype/validate-event-metadata`* | Stricter checks for `events.yaml`, optional fields documented, `EVENT_SCHEMA`-style validation, douki-friendly docstrings. Rebases on `main` as UI/CI moved. |
-| Follow-up fixes | *same PR / follow-up commits* | Merge conflict resolution in `scripts/generate_events_json.py`; `window.scrollTo` mock in `src/test/setup.js` for jsdom; douki docstring on `_validate_format` where required. |
+| PR — validation + docs | Branch `prototype/validate-event-metadata` → open PR on upstream | Stricter `events.yaml` rules, optional fields documented, `EVENT_SCHEMA`-style checks, douki docstrings. Rebases on `main` while UI changed. |
+| Follow-ups | Same PR / stacked commits | Resolved conflicts in `scripts/generate_events_json.py`; jsdom `window.scrollTo` mock in `src/test/setup.js`; douki docstring on `_validate_format` where the hook required it. |
 
 ---
 
-## 2. Tests for the Python generator
+## 2. Pytest for `generate_events_json`
 
 | Item | Link | Notes |
 |------|------|--------|
-| Issue | [#164 — Add pytest coverage for `generate_events_json` validation](https://github.com/data-umbrella/du-event-board/issues/164) | Feature request filed with repo issue template. |
-| PR | [#432 — pytest coverage for generator validation](https://github.com/data-umbrella/du-event-board/pull/432) *(replace if your PR number differs)* | Adds `tests/`, runs `pytest` in `validate-events` CI, `pytest` in `conda.yaml`, CONTRIBUTING note; douki skips `tests/` in pre-commit; Prettier on `CONTRIBUTING.md`; `scrollTo` mock in test setup. |
-| CI hygiene | same PR | Keeps pre-commit green (Prettier + Vitest) on the same branch. |
+| Issue | [#164 — pytest coverage for generator validation](https://github.com/data-umbrella/du-event-board/issues/164) | Feature request (repo template). |
+| PR | [#432 — pytest + CI](https://github.com/data-umbrella/du-event-board/pull/432) | `tests/`, `pytest` in `validate-events` + `conda.yaml`, CONTRIBUTING blurb; douki excludes `tests/`; Prettier on `CONTRIBUTING.md`; `scrollTo` mock so pre-commit Vitest stays quiet. |
+
+*(If your PR number is not 432, edit the link above.)*
 
 ---
 
-## 3. How to maintain this log
+## 3. Quick diary (optional)
 
-1. After each meaningful upstream PR is opened or merged, add a row or bullet under the right section.
-2. Keep one line of **why it matters** (validation, UX, CI, docs).
-3. Avoid duplicating full essays—link to the GitHub discussion instead.
+Use this block for **date-stamped** one-liners between releases:
+
+| Date | Link | What changed | Status |
+|------|------|----------------|--------|
+| 2026-04 | *PR / issue* | *short* | open / merged |
 
 ---
 
-## 4. Proposal cross-reference
+## 4. Proposal materials
 
-Full proposal PDF and demo pointers live in your OSL application materials; this repo is **only** a lightweight index of **post–31 March** GitHub activity on the Event Board.
+Full write-up and demo live in your **OSL / GSoC application**; this repo only tracks **post–31 March** GitHub activity on the Event Board.
 
 ---
 
